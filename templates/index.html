@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Detector de Spam</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <h2>Detector de Spam</h2>
+
+    <form method="POST">
+        <input type="text" name="message" placeholder="Escribe tu mensaje" required>
+        <button type="submit">Analizar</button>
+    </form>
+
+    {% if prediction %}
+    <div class="resultado">
+        <p><b>Mensaje:</b> {{ message }}</p>
+        <p><b>Resultado:</b> {{ prediction }}</p>
+    </div>
+    {% endif %}
+</body>
+</html>
+
